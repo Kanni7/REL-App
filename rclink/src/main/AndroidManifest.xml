@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+        Bluetooth permissions for BleLink / BleScanner. They are merged into the host app's manifest.
+
+        Android 9-11 (API 28-30): BLUETOOTH + BLUETOOTH_ADMIN (granted at install) and ACCESS_FINE_LOCATION
+        (runtime; needed to scan). Android 12+ (API 31+): BLUETOOTH_SCAN + BLUETOOTH_CONNECT (runtime,
+        "Nearby devices"). neverForLocation: scans are not used to find the phone's location, so Android 12+
+        needs no location permission for them.
+    -->
+    <uses-permission
+        android:name="android.permission.BLUETOOTH"
+        android:maxSdkVersion="30" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_ADMIN"
+        android:maxSdkVersion="30" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_SCAN"
+        android:usesPermissionFlags="neverForLocation"
+        tools:targetApi="s" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+
+    <!--
+        ACCESS_FINE_LOCATION is deliberately NOT declared here. The host app may already declare
+        location for other features; a library declaration with maxSdkVersion="30" could be merged into
+        the app's and take location away on Android 12+. The host app declares it (see README).
+    -->
+
+    <!--
+        Bluetooth is optional: the BLUETOOTH permissions above would otherwise make Google Play treat Bluetooth
+        as required and hide the app from devices without it.
+    -->
+    <uses-feature
+        android:name="android.hardware.bluetooth"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.bluetooth_le"
+        android:required="false" />
+</manifest>
